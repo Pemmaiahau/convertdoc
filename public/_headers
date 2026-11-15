@@ -1,0 +1,22 @@
+# Security headers served by Cloudflare Workers Static Assets.
+# The Content-Security-Policy itself is emitted per page by Astro as a <meta>
+# tag (with hashes for the few inline scripts), see astro.config.mjs.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+
+# Hashed build assets are immutable.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=3600
+
+/sw.js
+  Cache-Control: no-cache

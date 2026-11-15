@@ -1,0 +1,18 @@
+---
+import StaticPage from './StaticPage.astro';
+import { getDictionary, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const email = dict.pages.contact.email;
+---
+
+<StaticPage locale={locale} page="contact">
+  <p class="text-fg-muted">{dict.pages.contact.body}</p>
+  <p>
+    <a href={`mailto:${email}`} class="inline-flex h-11 items-center rounded-xl bg-primary px-4 font-medium text-primary-fg">{email}</a>
+  </p>
+</StaticPage>

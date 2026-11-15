@@ -1,0 +1,39 @@
+---
+import { getDictionary, localePath, type Locale } from '../../i18n';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+const dict = getDictionary(locale);
+const home = localePath(locale, '/');
+const base = home === '/' ? '' : home;
+const items = [
+  { href: home, icon: 'home', label: dict.nav.home, active: path === '/' },
+  { href: `${base}/#image-tools`, icon: 'image', label: dict.nav.image, active: false },
+  { href: `${base}/#pdf-tools`, icon: 'pdf', label: dict.nav.pdf, active: false },
+  { href: `${base}/#office-tools`, icon: 'office', label: dict.nav.office, active: false },
+];
+---
+
+<nav class="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 backdrop-blur md:hidden" aria-label={dict.nav.menu}>
+  <ul class="grid grid-cols-4">
+    {items.map((i) => (
+      <li>
+        <a
+          href={i.href}
+          aria-current={i.active ? 'page' : undefined}
+          class:list={[
+            'flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium',
+            i.active ? 'text-primary' : 'text-fg-muted hover:text-fg',
+          ]}
+        >
+          <Icon name={i.icon} size={22} />
+          <span>{i.label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

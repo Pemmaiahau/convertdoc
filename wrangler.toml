@@ -1,0 +1,23 @@
+# PixelFit - Cloudflare Workers (free plan) with Static Assets.
+# The static site in ./dist is served directly by Cloudflare's asset layer; the
+# Worker only runs for /api/* (URL-fetch proxy). No paid features are used.
+name = "pixelfit"
+main = "worker/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"
+run_worker_first = ["/api/*"]
+
+[observability]
+enabled = true
+
+[vars]
+# Maximum bytes the URL-fetch proxy will relay (50 MB).
+FETCH_PROXY_MAX_BYTES = "52428800"
+# Comma-separated list of extra hostnames to block in the proxy (optional).
+FETCH_PROXY_BLOCKLIST = ""

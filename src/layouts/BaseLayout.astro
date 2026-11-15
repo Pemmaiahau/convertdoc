@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import themeInit from '../scripts/theme-init.js?raw';
+import Header from '../components/layout/Header.astro';
+import BottomNav from '../components/layout/BottomNav.astro';
+import Footer from '../components/layout/Footer.astro';
+import { getDictionary, LOCALES, LOCALE_META, localePath, switchLocalePath, type Locale } from '../i18n';
+import { CF_ANALYTICS_TOKEN, SITE_URL } from '../lib/env';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Path without locale prefix, e.g. '/resize-image'. */
+  path: string;
+  /** Extra JSON-LD objects. */
+  jsonLd?: Record<string, unknown>[];
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  /** Hide the mobile bottom nav (tool pages use a bottom action bar instead). */
+  hideBottomNav?: boolean;
+}
+
+const { locale, title, description, path, jsonLd = [], ogType = 'website', noindex = false, hideBottomNav = false } = Astro.props;
+const dict = getDictionary(locale);
+const meta = LOCALE_META[locale];
+const site = (Astro.site?.toString() ?? SITE_URL).replace(/\/$/, '');
+const canonical = `${site}${localePath(locale, path)}`;
+const fullTitle = path === '/' ? `${title} | ${dict.site.name}` : `${title} – ${dict.site.name}`;
+
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: dict.site.name,
+  url: `${site}/`,
+  description: dict.site.description,
+  inLanguage: meta.htmlLang,
+};
+const ld = [websiteLd, ...jsonLd];
+---
+
+<!doctype html>
+<html lang={meta.htmlLang} dir={meta.dir} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={LOCALE_META[l].htmlLang} href={`${site}${switchLocalePath(localePath(locale, path), l)}`} />)}
+    <link rel="alternate" hreflang="x-default" href={`${site}${localePath('en', path)}`} />
+    {noindex ? <meta name="robots" content="noindex" /> : null}
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1220" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={dict.site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale === 'hi' ? 'hi_IN' : 'en_US'} />
+    <meta property="og:image" content={`${site}/og-default.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline set:html={themeInit} />
+    <script src="../scripts/sw-register.ts"></script>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#main" class="skip-link sr-only-focusable">{dict.nav.skipToContent}</a>
+    <Header locale={locale} path={path} />
+    <main id="main" class="container-page flex-1 py-6 sm:py-8" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    {hideBottomNav ? null : <BottomNav locale={locale} path={path} />}
+    {CF_ANALYTICS_TOKEN ? (
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })} is:inline />
+    ) : null}
+  </body>
+</html>

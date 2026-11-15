@@ -1,0 +1,54 @@
+---
+import { getDictionary, LOCALES, LOCALE_META, localePath, switchLocalePath, type Locale } from '../../i18n';
+import Icon from '../ui/Icon.astro';
+import ThemeToggle from './ThemeToggle';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+const dict = getDictionary(locale);
+const home = localePath(locale, '/');
+const current = localePath(locale, path);
+const nav = [
+  { href: `${home === '/' ? '' : home}/#image-tools`, label: dict.nav.image },
+  { href: `${home === '/' ? '' : home}/#pdf-tools`, label: dict.nav.pdf },
+  { href: `${home === '/' ? '' : home}/#office-tools`, label: dict.nav.office },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-border bg-surface/90 backdrop-blur">
+  <div class="container-page flex h-14 items-center justify-between gap-3">
+    <a href={home} class="touch-target flex items-center gap-2 pr-2 text-lg font-bold tracking-tight" aria-label={`${dict.site.name} – ${dict.nav.home}`}>
+      <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-fg">
+        <Icon name="sparkles" size={18} />
+      </span>
+      <span>{dict.site.name}</span>
+    </a>
+    <nav class="hidden items-center gap-1 md:flex" aria-label={dict.nav.tools}>
+      {nav.map((n) => (
+        <a href={n.href} class="touch-target inline-flex items-center rounded-lg px-3 text-sm font-medium text-fg-muted hover:bg-surface-2 hover:text-fg">
+          {n.label}
+        </a>
+      ))}
+    </nav>
+    <div class="flex items-center gap-1">
+      <nav aria-label={dict.nav.language} class="flex items-center">
+        {LOCALES.filter((l) => l !== locale).map((l) => (
+          <a
+            href={switchLocalePath(current, l)}
+            hreflang={LOCALE_META[l].htmlLang}
+            lang={LOCALE_META[l].htmlLang}
+            class="touch-target inline-flex items-center gap-1 rounded-xl px-2 text-sm font-medium text-fg-muted hover:bg-surface-2 hover:text-fg"
+            title={LOCALE_META[l].label}
+          >
+            <Icon name="globe" size={18} />
+            <span>{LOCALE_META[l].nativeLabel}</span>
+          </a>
+        ))}
+      </nav>
+      <ThemeToggle client:idle labels={{ theme: dict.nav.theme, light: dict.nav.themeLight, dark: dict.nav.themeDark, system: dict.nav.themeSystem }} />
+    </div>
+  </div>
+</header>

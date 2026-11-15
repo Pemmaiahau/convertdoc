@@ -1,0 +1,23 @@
+---
+import StaticPage from './StaticPage.astro';
+import { getDictionary, type Locale } from '../../i18n';
+import AppControls from '../pwa/AppControls';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<StaticPage locale={locale} page="about">
+  <p class="text-fg-muted">{dict.pages.about.body}</p>
+  {dict.pages.about.sections.map((s) => (
+    <section>
+      <h2 class="mt-4 text-xl font-bold">{s.h}</h2>
+      <p class="mt-1 text-fg-muted">{s.p}</p>
+    </section>
+  ))}
+  <h2 class="mt-6 text-xl font-bold">{dict.pwa.installTitle}</h2>
+  <AppControls client:idle locale={locale} />
+</StaticPage>

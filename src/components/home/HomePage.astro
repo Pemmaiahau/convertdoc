@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getDictionary, localePath, type Locale } from '../../i18n';
+import { CATEGORIES, tools } from '../../tools/registry';
+import { getToolCopy } from '../../tools/copy';
+import TrustBadge from '../tool/TrustBadge.astro';
+import Icon from '../ui/Icon.astro';
+import AdSlot from '../ads/AdSlot.astro';
+import ToolGrid, { type GridTool } from './ToolGrid';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+
+const gridTools: GridTool[] = await Promise.all(
+  tools.map(async (t) => {
+    const copy = await getToolCopy(t, locale);
+    return {
+      slug: t.slug,
+      href: localePath(locale, `/${t.slug}`),
+      name: copy.name,
+      tagline: copy.tagline,
+      icon: t.icon,
+      category: t.category,
+      status: t.status,
+      badges: [...(t.badges ?? [])],
+      search: [t.slug, t.name, copy.name, copy.tagline, ...t.keywords, ...(t.aliases ?? [])].join(' ').toLowerCase(),
+    };
+  }),
+);
+const catLabel = { image: dict.home.categoryImage, pdf: dict.home.categoryPdf, office: dict.home.categoryOffice } as const;
+const categories = CATEGORIES.map((c) => ({ id: c, label: catLabel[c], anchor: `${c}-tools` }));
+const whyIcons = ['shield', 'offline', 'camera', 'sparkles'];
+---
+
+<BaseLayout locale={locale} title={dict.site.tagline} description={dict.site.description} path="/">
+  <section class="mb-8 flex flex-col items-center gap-4 text-center sm:mb-10">
+    <TrustBadge locale={locale} />
+    <h1 class="max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">{dict.home.heroTitle}</h1>
+    <p class="max-w-2xl text-base text-fg-muted sm:text-lg">{dict.home.heroSubtitle}</p>
+  </section>
+
+  <ToolGrid
+    client:load
+    tools={gridTools}
+    categories={categories}
+    labels={{
+      searchLabel: dict.home.searchLabel,
+      searchPlaceholder: dict.home.searchPlaceholder,
+      noResults: dict.home.noResults,
+      comingSoon: dict.home.comingSoon,
+      beta: dict.home.beta,
+      ai: dict.home.ai,
+    }}
+  />
+
+  <AdSlot slot="home-middle" class="mt-10" />
+
+  <section class="mt-14" aria-labelledby="why-h">
+    <h2 id="why-h" class="mb-4 text-xl font-bold">{dict.home.whyTitle}</h2>
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {dict.home.why.map((w, i) => (
+        <li class="card flex gap-3 p-4">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+            <Icon name={whyIcons[i] ?? 'check'} size={20} />
+          </span>
+          <div>
+            <h3 class="font-semibold">{w.title}</h3>
+            <p class="mt-1 text-sm text-fg-muted">{w.body}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

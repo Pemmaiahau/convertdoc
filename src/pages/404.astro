@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getDictionary } from '../i18n';
+const dict = getDictionary('en');
+---
+
+<BaseLayout locale="en" title={dict.pages.notFound.title} description={dict.pages.notFound.body} path="/404" noindex>
+  <section class="flex flex-col items-center gap-4 py-16 text-center">
+    <p class="text-6xl font-extrabold text-primary">404</p>
+    <h1 class="text-2xl font-bold">{dict.pages.notFound.title}</h1>
+    <p class="text-fg-muted">{dict.pages.notFound.body}</p>
+    <a href="/" class="inline-flex h-11 items-center rounded-xl bg-primary px-4 font-medium text-primary-fg">{dict.pages.notFound.home}</a>
+  </section>
+</BaseLayout>

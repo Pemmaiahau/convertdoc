@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getDictionary, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+  page: 'about' | 'privacy' | 'terms' | 'contact';
+}
+const { locale, page } = Astro.props;
+const dict = getDictionary(locale);
+const copy = dict.pages[page];
+const title = copy.title;
+const description = 'body' in copy ? copy.body : 'summary' in copy ? copy.summary : `${copy.title} – ${dict.site.name}`;
+---
+
+<BaseLayout locale={locale} title={title} description={description} path={`/${page}`} ogType="article">
+  <article class="prose-pf mx-auto flex max-w-3xl flex-col gap-4">
+    <h1 class="text-3xl font-extrabold tracking-tight">{title}</h1>
+    <slot />
+  </article>
+</BaseLayout>

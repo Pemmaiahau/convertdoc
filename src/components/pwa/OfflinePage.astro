@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getDictionary, localePath, type Locale } from '../../i18n';
+import Icon from '../ui/Icon.astro';
+import AppControls from './AppControls';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<BaseLayout locale={locale} title={dict.pwa.offlinePageTitle} description={dict.pwa.offlinePageBody} path="/offline" noindex>
+  <section class="mx-auto flex max-w-2xl flex-col gap-6">
+    <div class="flex flex-col items-center gap-3 py-8 text-center">
+      <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-soft text-primary"><Icon name="offline" size={28} /></span>
+      <h1 class="text-2xl font-extrabold tracking-tight">{dict.pwa.offlinePageTitle}</h1>
+      <p class="text-fg-muted">{dict.pwa.offlinePageBody}</p>
+      <a href={localePath(locale, '/')} class="inline-flex h-11 items-center rounded-xl bg-primary px-4 font-medium text-primary-fg">{dict.nav.allTools}</a>
+    </div>
+    <AppControls client:load locale={locale} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,16 @@
+---
+/**
+ * Monetisation hook. Renders nothing unless PUBLIC_ADS_ENABLED=true. When
+ * enabled it reserves a fixed-height box (no layout shift) that an ad script
+ * can fill; no third-party script is loaded by default.
+ */
+import { ADS_ENABLED } from '../../lib/env';
+
+interface Props {
+  slot: 'tool-below' | 'home-middle';
+  class?: string;
+}
+const { slot, class: className } = Astro.props;
+---
+
+{ADS_ENABLED ? <aside class:list={['card flex min-h-[90px] items-center justify-center text-xs text-fg-subtle', className]} data-ad-slot={slot} aria-label="Advertisement">Advertisement</aside> : null}

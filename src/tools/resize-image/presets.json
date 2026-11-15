@@ -1,0 +1,61 @@
+{
+  "$comment": "Editable presets for the Resize tool. Sizes in px, or in mm with a dpi. maxKb/minKb are file-size limits. Values for government/exam forms change between notifications: always verify with the official notification.",
+  "groups": [
+    {
+      "id": "social",
+      "presets": [
+        { "id": "instagram-post", "name": "Instagram post (square)", "width": 1080, "height": 1080, "fit": "cover" },
+        { "id": "instagram-portrait", "name": "Instagram post (4:5)", "width": 1080, "height": 1350, "fit": "cover" },
+        { "id": "instagram-story", "name": "Instagram story / reel", "width": 1080, "height": 1920, "fit": "cover" },
+        { "id": "facebook-cover", "name": "Facebook cover", "width": 820, "height": 312, "fit": "cover" },
+        { "id": "facebook-post", "name": "Facebook post", "width": 1200, "height": 630, "fit": "cover" },
+        { "id": "youtube-thumbnail", "name": "YouTube thumbnail", "width": 1280, "height": 720, "fit": "cover", "maxKb": 2048 },
+        { "id": "linkedin-banner", "name": "LinkedIn banner", "width": 1584, "height": 396, "fit": "cover" },
+        { "id": "x-header", "name": "X (Twitter) header", "width": 1500, "height": 500, "fit": "cover" },
+        { "id": "whatsapp-dp", "name": "WhatsApp profile photo", "width": 640, "height": 640, "fit": "cover" }
+      ]
+    },
+    {
+      "id": "india",
+      "verify": true,
+      "presets": [
+        { "id": "passport-india", "name": "Indian passport photo (35×45 mm, 300 DPI)", "widthMm": 35, "heightMm": 45, "dpi": 300, "fit": "cover", "format": "jpeg" },
+        { "id": "pan-photo", "name": "PAN card photo (25×35 mm)", "widthMm": 25, "heightMm": 35, "dpi": 300, "fit": "cover", "format": "jpeg", "maxKb": 50 },
+        { "id": "pan-signature", "name": "PAN card signature", "width": 400, "height": 200, "fit": "contain", "format": "jpeg", "maxKb": 50 },
+        { "id": "aadhaar-photo", "name": "Aadhaar / UIDAI photo", "width": 300, "height": 400, "fit": "cover", "format": "jpeg", "maxKb": 200 },
+        { "id": "ssc-photo", "name": "SSC photo (3.5×4.5 cm, 20–50 KB)", "widthMm": 35, "heightMm": 45, "dpi": 100, "fit": "cover", "format": "jpeg", "minKb": 20, "maxKb": 50 },
+        { "id": "ssc-signature", "name": "SSC signature (4×2 cm, 10–20 KB)", "widthMm": 40, "heightMm": 20, "dpi": 100, "fit": "contain", "format": "jpeg", "minKb": 10, "maxKb": 20 },
+        { "id": "upsc-photo", "name": "UPSC photo (350×350 to 1000×1000 px, 20–300 KB)", "width": 600, "height": 600, "fit": "cover", "format": "jpeg", "minKb": 20, "maxKb": 300 },
+        { "id": "upsc-signature", "name": "UPSC signature (350×350 to 1000×1000 px, 20–300 KB)", "width": 600, "height": 600, "fit": "contain", "format": "jpeg", "minKb": 20, "maxKb": 300 },
+        { "id": "ibps-photo", "name": "IBPS photo (200×230 px, 20–50 KB)", "width": 200, "height": 230, "fit": "cover", "format": "jpeg", "minKb": 20, "maxKb": 50 },
+        { "id": "ibps-signature", "name": "IBPS signature (140×60 px, 10–20 KB)", "width": 140, "height": 60, "fit": "contain", "format": "jpeg", "minKb": 10, "maxKb": 20 },
+        { "id": "neet-photo", "name": "NEET photo (postcard 4×6 in, 10–200 KB)", "widthMm": 101.6, "heightMm": 152.4, "dpi": 72, "fit": "cover", "format": "jpeg", "minKb": 10, "maxKb": 200 },
+        { "id": "neet-passport", "name": "NEET passport photo (10–200 KB)", "widthMm": 35, "heightMm": 45, "dpi": 200, "fit": "cover", "format": "jpeg", "minKb": 10, "maxKb": 200 },
+        { "id": "neet-signature", "name": "NEET signature (4–30 KB)", "width": 400, "height": 150, "fit": "contain", "format": "jpeg", "minKb": 4, "maxKb": 30 },
+        { "id": "jee-photo", "name": "JEE Main photo (10–200 KB)", "widthMm": 35, "heightMm": 45, "dpi": 200, "fit": "cover", "format": "jpeg", "minKb": 10, "maxKb": 200 },
+        { "id": "jee-signature", "name": "JEE Main signature (4–30 KB)", "width": 400, "height": 150, "fit": "contain", "format": "jpeg", "minKb": 4, "maxKb": 30 }
+      ]
+    },
+    {
+      "id": "visa",
+      "verify": true,
+      "presets": [
+        { "id": "us-visa", "name": "US visa / passport (2×2 in, 600×600 px)", "width": 600, "height": 600, "dpi": 300, "fit": "cover", "format": "jpeg", "maxKb": 240 },
+        { "id": "uk-passport", "name": "UK passport / visa (35×45 mm)", "widthMm": 35, "heightMm": 45, "dpi": 600, "fit": "cover", "format": "jpeg" },
+        { "id": "schengen", "name": "Schengen visa (35×45 mm)", "widthMm": 35, "heightMm": 45, "dpi": 300, "fit": "cover", "format": "jpeg" },
+        { "id": "canada-visa", "name": "Canada visa (35×45 mm)", "widthMm": 35, "heightMm": 45, "dpi": 300, "fit": "cover", "format": "jpeg" }
+      ]
+    },
+    {
+      "id": "generic",
+      "presets": [
+        { "id": "a4-300", "name": "A4 at 300 DPI (2480×3508)", "widthMm": 210, "heightMm": 297, "dpi": 300, "fit": "contain" },
+        { "id": "a4-landscape-300", "name": "A4 landscape at 300 DPI", "widthMm": 297, "heightMm": 210, "dpi": 300, "fit": "contain" },
+        { "id": "hd", "name": "HD (1280×720)", "width": 1280, "height": 720, "fit": "contain" },
+        { "id": "full-hd", "name": "Full HD (1920×1080)", "width": 1920, "height": 1080, "fit": "contain" },
+        { "id": "4k", "name": "4K UHD (3840×2160)", "width": 3840, "height": 2160, "fit": "contain" },
+        { "id": "email", "name": "Email friendly (1024 px, under 500 KB)", "width": 1024, "height": 1024, "fit": "contain", "noEnlarge": true, "maxKb": 500, "format": "jpeg" }
+      ]
+    }
+  ]
+}

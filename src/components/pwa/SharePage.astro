@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getDictionary, type Locale } from '../../i18n';
+import { tools } from '../../tools/registry';
+import { getToolCopy } from '../../tools/copy';
+import ShareReceiver, { type ShareTool } from './ShareReceiver';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const list: ShareTool[] = await Promise.all(
+  tools
+    .filter((t) => t.status === 'ready')
+    .map(async (t) => ({ slug: t.slug, name: (await getToolCopy(t, locale)).name, icon: t.icon, category: t.category })),
+);
+---
+
+<BaseLayout locale={locale} title={dict.share.title} description={dict.share.title} path="/share" noindex>
+  <h1 class="mb-4 text-2xl font-extrabold tracking-tight">{dict.share.title}</h1>
+  <ShareReceiver client:load tools={list} locale={locale} />
+</BaseLayout>

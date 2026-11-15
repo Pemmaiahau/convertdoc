@@ -1,0 +1,46 @@
+{
+  "ci": {
+    "collect": {
+      "url": [
+        "http://localhost:4329/",
+        "http://localhost:4329/resize-image",
+        "http://localhost:4329/split-pdf",
+        "http://localhost:4329/hi"
+      ],
+      "numberOfRuns": 1,
+      "startServerCommand": "npx astro preview --port 4329",
+      "startServerReadyPattern": "Local"
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": [
+          "error",
+          {
+            "minScore": 0.9
+          }
+        ],
+        "categories:accessibility": [
+          "error",
+          {
+            "minScore": 0.9
+          }
+        ],
+        "categories:best-practices": [
+          "error",
+          {
+            "minScore": 0.9
+          }
+        ],
+        "categories:seo": [
+          "error",
+          {
+            "minScore": 0.9
+          }
+        ]
+      }
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}

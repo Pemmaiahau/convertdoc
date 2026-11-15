@@ -1,0 +1,67 @@
+---
+import { getDictionary, interpolate, localePath, type Locale } from '../../i18n';
+import { CATEGORIES, toolsByCategory } from '../../tools/registry';
+import { getToolCopy } from '../../tools/copy';
+import Icon from '../ui/Icon.astro';
+import AppControls from '../pwa/AppControls';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const year = new Date().getFullYear();
+const catLabel = { image: dict.home.categoryImage, pdf: dict.home.categoryPdf, office: dict.home.categoryOffice } as const;
+const columns = await Promise.all(
+  CATEGORIES.map(async (c) => ({
+    category: c,
+    label: catLabel[c],
+    tools: await Promise.all(toolsByCategory(c).map(async (t) => ({ slug: t.slug, name: (await getToolCopy(t, locale)).name }))),
+  })),
+);
+const pages = [
+  { href: localePath(locale, '/about'), label: dict.nav.about },
+  { href: localePath(locale, '/privacy'), label: dict.nav.privacy },
+  { href: localePath(locale, '/terms'), label: dict.nav.terms },
+  { href: localePath(locale, '/contact'), label: dict.nav.contact },
+];
+---
+
+<footer class="mt-12 border-t border-border bg-surface pb-bottom-nav md:pb-0">
+  <div class="container-page grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
+    {columns.map((col) => (
+      <div>
+        <h2 class="mb-3 text-sm font-semibold">{col.label}</h2>
+        <ul class="flex flex-col gap-1.5">
+          {col.tools.map((t) => (
+            <li>
+              <a href={localePath(locale, `/${t.slug}`)} class="inline-block py-1 text-sm text-fg-muted hover:text-fg hover:underline">
+                {t.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <div>
+      <h2 class="mb-3 text-sm font-semibold">{dict.site.name}</h2>
+      <ul class="flex flex-col gap-1.5">
+        {pages.map((p) => (
+          <li>
+            <a href={p.href} class="inline-block py-1 text-sm text-fg-muted hover:text-fg hover:underline">
+              {p.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 flex items-center gap-2 text-xs text-fg-subtle">
+        <Icon name="shield" size={14} />
+        {dict.footer.madeWith}
+      </p>
+      <div class="mt-3"><AppControls client:idle locale={locale} compact /></div>
+    </div>
+  </div>
+  <div class="border-t border-border">
+    <p class="container-page py-4 text-xs text-fg-subtle">{interpolate(dict.footer.rights, { year })}</p>
+  </div>
+</footer>
