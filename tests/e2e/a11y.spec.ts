@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { addFiles } from './helpers';
 
-const PAGES = ['/', '/hi', '/resize-image', '/split-pdf', '/word-to-pdf', '/sign-pdf', '/passport-photo', '/fill-pdf-form', '/remove-background', '/add-border', '/hi/resize-image', '/about', '/privacy', '/terms', '/contact'];
+const PAGES = ['/', '/hi', '/resize-image', '/split-pdf', '/word-to-pdf', '/sign-pdf', '/passport-photo', '/fill-pdf-form', '/edit-pdf', '/remove-background', '/add-border', '/hi/resize-image', '/about', '/privacy', '/terms', '/contact'];
 
 for (const path of PAGES) {
   test(`@a11y ${path} has no WCAG 2.2 AA violations`, async ({ page }) => {

@@ -141,6 +141,8 @@ export interface ToolModule<Options = Record<string, unknown>> {
   engine: ToolEngine<Options>;
   /** React component rendering the options panel for this tool. */
   OptionsPanel?: ComponentType<OptionsPanelProps<Options>>;
+  /** The panel is a full-width editor shown above the file list. */
+  wide?: boolean;
 }
 
 export const MB = 1024 * 1024;

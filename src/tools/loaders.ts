@@ -16,6 +16,7 @@ export const toolLoaders: Record<string, () => Promise<{ default: ToolModule<any
   'rotate-image': () => import('./rotate-image'),
   'exif-remover': () => import('./exif-remover'),
   'image-to-pdf': () => import('./image-to-pdf'),
+  'edit-pdf': () => import('./edit-pdf'),
   'split-pdf': () => import('./split-pdf'),
   'merge-pdf': () => import('./merge-pdf'),
   'organize-pdf': () => import('./organize-pdf'),

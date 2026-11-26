@@ -1,7 +1,8 @@
+import { isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 
-export const fixture = (name: string) => fileURLToPath(new URL(`../fixtures/${name}`, import.meta.url));
+export const fixture = (name: string) => (isAbsolute(name) ? name : fileURLToPath(new URL(`../fixtures/${name}`, import.meta.url)));
 
 /** Wait until every Astro island on the page has hydrated (the `ssr` attribute is removed). */
 export async function waitForHydration(page: Page) {

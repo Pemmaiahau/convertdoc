@@ -195,8 +195,13 @@ export default function ToolShell(props: ToolShellProps) {
       />
 
       {items.length > 0 ? (
-        <div className="grid gap-4 lg:grid-cols-[1fr_20rem] lg:items-start">
-          <div className="flex flex-col gap-3">
+        <div className={mod?.wide ? 'flex flex-col gap-4' : 'grid gap-4 lg:grid-cols-[1fr_20rem] lg:items-start'}>
+          {mod?.wide && OptionsPanel ? (
+            <div className="card min-w-0 p-3 sm:p-4">
+              <OptionsPanel options={mergedOptions} onChange={(next) => setOptions(next)} items={items} locale={locale} />
+            </div>
+          ) : null}
+          <div className="flex min-w-0 flex-col gap-3">
             <div className="flex items-center justify-between text-sm text-fg-muted">
               <span>
                 {interpolate(t.fileCount, { count: items.length })} · {interpolate(t.totalSize, { size: formatBytes(items.reduce((a, i) => a + i.size, 0)) })}
@@ -214,7 +219,7 @@ export default function ToolShell(props: ToolShellProps) {
             <h2 className="flex items-center gap-2 text-sm font-semibold">
               <Icon name="settings" size={16} /> {dict.tool.settings}
             </h2>
-            {OptionsPanel ? (
+            {OptionsPanel && !mod?.wide ? (
               <OptionsPanel options={mergedOptions} onChange={(next) => setOptions(next)} items={items} locale={locale} />
             ) : null}
             <Input

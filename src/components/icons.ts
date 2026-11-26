@@ -22,6 +22,7 @@ export const ICONS: Record<string, string> = {
   tag: '<path d="M12.6 2.9 21 11.3a1.5 1.5 0 0 1 0 2.1l-7.6 7.6a1.5 1.5 0 0 1-2.1 0L2.9 12.6A2 2 0 0 1 2.3 11V4a2 2 0 0 1 2-2h7a2 2 0 0 1 1.3.9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
   lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   unlock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   sign: '<path d="M3 21c3-3 5-7 6-11"/><path d="M9 10c0 4 1 6 3 6s3-3 3-6 1-5 2-5 2 2 2 6"/><path d="M3 21h18"/>',
   form: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><rect x="8" y="12" width="3" height="3"/><path d="M13 13h3"/><rect x="8" y="17" width="3" height="3"/><path d="M13 18h3"/>',
   word: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m8 12 1.5 6L12 13l2.5 5L16 12"/>',

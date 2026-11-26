@@ -36,6 +36,7 @@ import { codecs } from '../image/codecs';
 import { resample } from '../image/resample';
 import { parseHexColor, type RawImage } from '../image/raw';
 import { displayBoxToUser, fitBox, gridCells, resolvePage } from './page-sizes';
+import type { EditRequest, EditResult } from './edit-types';
 import type {
   CompressPreset,
   CompressResult,
@@ -73,6 +74,9 @@ export interface PdfWorkerApi {
   /** Draw a PNG/JPEG (signature) at relative positions on pages. */
   stampImage(bytes: ArrayBuffer, image: { bytes: ArrayBuffer; kind: 'png' | 'jpeg' }, placements: StampPlacement[]): Promise<ArrayBuffer>;
   formFields(bytes: ArrayBuffer): Promise<FormField[]>;
+  /** For each item: can its text be written with the font (no font = standard 14)? */
+  checkText(items: { text: string; font?: ArrayBuffer }[]): Promise<boolean[]>;
+  editPdf(bytes: ArrayBuffer, request: EditRequest): Promise<EditResult>;
   fillForm(bytes: ArrayBuffer, values: Record<string, FormValue>, flatten: boolean): Promise<ArrayBuffer>;
 }
 
@@ -805,6 +809,19 @@ const api: PdfWorkerApi = {
     }
     const saved = await doc.save(SAVE_OPTS);
     return transfer(toBuffer(saved), [toBuffer(saved)]);
+  },
+
+  async checkText(items) {
+    const { canEncode } = await import('./apply-edits');
+    return items.map((i) => canEncode(i.text, i.font));
+  },
+
+  async editPdf(bytes, request) {
+    const { applyEdits } = await import('./apply-edits');
+    const doc = await load(bytes);
+    const counts = await applyEdits(doc, request);
+    const out = toBuffer(await doc.save(SAVE_OPTS));
+    return transfer({ bytes: out, ...counts }, [out]);
   },
 
   async unlock(bytes, password) {

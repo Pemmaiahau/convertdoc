@@ -294,3 +294,14 @@ Defaults chosen without asking, with the reasoning. Newest at the bottom.
 69. **Line endings**: a helper script had written CRLF into two source files;
     all text sources are LF again. Add a `.gitattributes` with
     `* text=auto eol=lf` once this folder has its own repository.
+
+## Edit PDF
+
+- **Replaced text is deleted from the page content stream** (`src/lib/pdf/content-text.ts`),
+  glyph by glyph, with the advance preserved so neighbours do not move. Text inside form
+  XObjects or undecodable streams is painted over instead, and the result note says so.
+- **Editing is line by line**; paragraphs do not re-wrap.
+- **Fonts:** three standard PDF fonts, a few bundled OFL fonts (WOFF unwrapped to
+  TrueType before embedding, no subsetting) and user uploads.
+- **Text a font cannot encode** (Hindi, the rupee sign, emoji) is drawn by the browser
+  and embedded as an image, so it looks right but is not selectable.
